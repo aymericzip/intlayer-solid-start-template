@@ -1,0 +1,28 @@
+{
+  "name": "intlayer-solid-start",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite dev --port 3000",
+    "preview": "vite preview",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "@solidjs/meta": "^0.29.4",
+    "@solidjs/router": "^1.0.0",
+    "@solidjs/start": "^2.0.0",
+    "intlayer": "latest",
+    "nitro": "latest",
+    "solid-intlayer": "latest",
+    "solid-js": "^1.9.14",
+    "vite": "^8.2.1",
+    "vite-intlayer": "latest"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
