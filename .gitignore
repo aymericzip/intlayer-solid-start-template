@@ -35,4 +35,4 @@ Thumbs.db
 # if you are using this repo as a starter template, you can remove these lines
 package-lock.json
 pnpm-lock.yaml
-bun.lock%
+bun.lock
