@@ -1,64 +1,43 @@
-# Intlayer showcase · SolidStart
+# SolidStart + Intlayer template
 
-Every Intlayer feature in one [SolidStart](https://start.solidjs.com) page (one
-card per feature, 19 locales), on SolidStart 2 and Solid 1.9, with
-`solid-intlayer` and `vite-intlayer`. Guide:
-[Intlayer with SolidStart](https://intlayer.org/doc/environment/solid-start).
+A SolidStart app ready to translate: 19 languages, one URL per language, and a live demo of each Intlayer feature with its code next to it.
 
-## Stack
+[Live demo](https://solid-start.intlayer.org) · [Setup guide](https://intlayer.org/doc/environment/solid-start) · [Intlayer on GitHub](https://github.com/aymericzip/intlayer)
 
-- SolidStart 2.2 (Vite plugin + Nitro `3.0.260610-beta`), Solid 1.9,
-  `@solidjs/router` 1.0, `@solidjs/meta` 0.29, Node >= 24
-- Vite 8, Tailwind CSS 4, Shiki 4
-- Intlayer: `solid-intlayer`, `vite-intlayer`, `@intlayer/db` and
-  `@intlayer/analytics`
-- Compat adapters card: `@intlayer/i18next` (Solid has no react-i18next), with
-  `i18next` installed for its types
-
-## Commands
+## Get started
 
 ```sh
-bun run dev           # Vite dev server on http://localhost:3000
-bun run build         # client, server and the pre-rendered pages, then typecheck
-bun run preview       # vite preview of the build on http://localhost:4173
-bun run start         # the Nitro server (node .output/server/index.mjs), port 3000
-bun run start:live    # vite preview on 4173 behind `intlayer live` on http://localhost:3001
-bun run start:editor  # dev server with the visual editor (http://localhost:8000)
-bun run typecheck     # bun check
-bun run db:push       # push the Intlayer Database tables
-bun run db:seed       # create the demo blog posts
+git clone https://github.com/aymericzip/intlayer-solid-start-template.git my-app
+cd my-app
+npm install
+npm run dev
 ```
 
-## Environment
+Open <http://localhost:3000>.
 
-| Variable                                       | Used for                                                                                                                           |
-| ---------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `VITE_SITE_URL`                                | Public origin, read at build time: canonical, `hreflang`, Open Graph, `sitemap.xml`, `robots.txt`. Default `http://localhost:3000` |
-| `INTLAYER_CLIENT_ID`, `INTLAYER_CLIENT_SECRET` | Project access key: visual editor, Live Content, analytics, database. Each card explains what to do without it                     |
-| `OPENAI_API_KEY`                               | `ai` block of `intlayer.config.ts` (AI commands of the CLI)                                                                        |
+## Make it yours
 
-## How it is built
+| To                       | Do this                                                                                                          |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Change a text            | Edit [`src/components/showcase.content.ts`](./src/components/showcase.content.ts), or any other `*.content` file |
+| Add or remove a language | Edit `locales` in [`intlayer.config.ts`](./intlayer.config.ts)                                                   |
+| Translate missing texts  | `npx intlayer fill` ([AI provider setup](https://intlayer.org/doc/concept/cli/fill))                             |
+| Edit texts in the page   | `npm run start:editor`, then open <http://localhost:8000>                                                        |
 
-| Concern            | Where                                                                                               |
-| ------------------ | --------------------------------------------------------------------------------------------------- |
-| Locale routes      | `src/routes/[[locale]].tsx`: optional segment, `matchFilters` accepts the configured locales only   |
-| Page               | `src/routes/[[locale]]/index.tsx` and one folder per card in `src/features/`                        |
-| Providers          | `src/app.tsx`: `IntlayerProvider` follows the URL, `MarkdownProvider` with `Callout`                |
-| Localized `<head>` | `src/components/layout/PageHead.tsx` (`@solidjs/meta`) with `src/utils/getShowcaseHead.ts`          |
-| `lang` and `dir`   | `src/entry-server.tsx` from the request URL; an effect of `src/app.tsx` updates them after a switch |
-| Pre-rendering      | `nitro({ prerender })` in `vite.config.ts`: the 19 locale URLs, `/sitemap.xml`, `/robots.txt`       |
-| Sitemap and robots | API routes `src/routes/sitemap.xml.ts` and `robots.txt.ts`                                          |
-| 404 page           | `src/routes/[...404].tsx`: `HttpStatusCode` 404, `noindex`, in the locale of the URL                |
-| Compat adapters    | `src/features/compat/`, loaded with `lazy()`; the build detects the installed adapters              |
+The database, live content and analytics demos need an access key from [Intlayer Studio](https://studio.intlayer.org), set in `INTLAYER_CLIENT_ID` and `INTLAYER_CLIENT_SECRET`.
 
-Pitfalls:
+## Why Intlayer
 
-- Only `#app` hydrates: the document of `entry-server.tsx` is server-only.
-- Call `use*` hooks in component bodies, never inside JSX expressions (it
-  loops with dynamic dictionaries).
-- `explicitLinks` on the router: `#card` and `?intlayer_force=` links keep
-  the browser behavior.
-- With the editor enabled, don't call `solid-intlayer`'s `getIntlayer` while
-  hydrating: read plain strings from `intlayer`.
-- The Studio health check is a server function (`'use server'` in
-  `src/features/database/studioStatus.ts`).
+- Each component keeps its texts in a file beside it, and TypeScript flags a missing or misspelled key.
+- The build leaves out the texts your app never reads, so pages stay light.
+- Missing translations are filled by the AI provider you choose, with your own key.
+- Teammates can edit texts directly in the page with the free visual editor.
+
+[Read more about Intlayer](https://intlayer.org/doc/why)
+
+## Going further
+
+- [Step-by-step guide](https://intlayer.org/doc/environment/solid-start)
+- [Everything a content file can do](https://intlayer.org/doc/concept/content)
+- [Configuration options](https://intlayer.org/doc/concept/configuration)
+- [Discord](https://discord.gg/7uxamYVeCk) for questions, [GitHub issues](https://github.com/aymericzip/intlayer/issues) for bugs
